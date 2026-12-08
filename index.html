@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow — Stopwatch &amp; Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-pomodoro phase-focus">
+  <main class="app-container">
+    <header class="app-header">
+      <h1>FocusFlow</h1>
+      <p class="subtitle">Pomodoro Focus Cycle &amp; Lap Stopwatch</p>
+    </header>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-tabs" aria-label="Timer Mode">
+      <button id="tab-pomodoro" class="tab-btn active" type="button" aria-pressed="true">
+        Pomodoro
+      </button>
+      <button id="tab-stopwatch" class="tab-btn" type="button" aria-pressed="false">
+        Stopwatch
+      </button>
+    </nav>
+
+    <!-- Pomodoro Phase Selector -->
+    <section id="pomodoro-phases" class="phase-pills" aria-label="Pomodoro Phase">
+      <button id="btn-phase-focus" class="pill-btn active" type="button"></button>
+      <button id="btn-phase-break" class="pill-btn" type="button"></button>
+    </section>
+
+    <!-- Progress Ring & Timer Readout -->
+    <section class="timer-ring-wrapper" aria-live="polite">
+      <svg class="progress-ring" width="250" height="250" viewBox="0 0 250 250" aria-hidden="true">
+        <circle class="progress-ring-bg" cx="125" cy="125" r="108" />
+        <circle id="progress-ring-circle" class="progress-ring-fill" cx="125" cy="125" r="108" />
+      </svg>
+
+      <div class="timer-center">
+        <span id="status-badge" class="status-badge"></span>
+        <div id="time-display" class="time-display"></div>
+        <span id="sub-display" class="sub-display"></span>
+      </div>
+    </section>
+
+    <!-- Pomodoro Controls -->
+    <section id="pomodoro-controls" class="controls">
+      <button id="pomo-start-btn" class="btn btn-primary" type="button">Start</button>
+      <button id="pomo-reset-btn" class="btn btn-secondary" type="button">Reset</button>
+      <button id="pomo-skip-btn" class="btn btn-ghost" type="button">Skip</button>
+    </section>
+
+    <!-- Stopwatch Controls -->
+    <section id="stopwatch-controls" class="controls hidden">
+      <button id="sw-start-btn" class="btn btn-primary" type="button">Start</button>
+      <button id="sw-lap-btn" class="btn btn-secondary" type="button" disabled>Lap</button>
+      <button id="sw-reset-btn" class="btn btn-ghost" type="button">Reset</button>
+    </section>
+
+    <!-- Pomodoro Settings & Sound Bar -->
+    <section id="pomodoro-footer" class="pomo-footer">
+      <div class="duration-settings">
+        <label class="duration-field">
+          <span>Focus (min)</span>
+          <input id="focus-minutes-input" type="number" min="1" max="180" step="1" />
+        </label>
+        <label class="duration-field">
+          <span>Break (min)</span>
+          <input id="break-minutes-input" type="number" min="1" max="60" step="1" />
+        </label>
+      </div>
+
+      <div class="info-bar">
+        <span class="cycle-counter">
+          Cycles: <strong id="cycles-count">0</strong>
+        </span>
+        <div class="sound-controls">
+          <button id="sound-toggle-btn" class="btn-small" type="button" aria-pressed="true"></button>
+          <button id="sound-test-btn" class="btn-small" type="button">Test Sound</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stopwatch Laps -->
+    <section id="laps-section" class="laps-section hidden" aria-label="Recorded Laps">
+      <div class="laps-header">
+        <span>Lap</span>
+        <span>Split</span>
+        <span>Total</span>
+      </div>
+      <ul id="laps-list" class="laps-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
